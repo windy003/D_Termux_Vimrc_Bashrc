@@ -7,4 +7,9 @@ alias h='history'
 
 PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 
+alias  f='git fetch ; git status'
 
+
+alias  ok='git add . ; git commit -m "ok" ; git push'
+
+alias  v='vim  pinyin_simp.dict.yaml'
