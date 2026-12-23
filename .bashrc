@@ -14,3 +14,6 @@ alias  ok='git add . ; git commit -m "ok" ; git push'
 
 alias  vp='vim  pinyin_simp.dict.yaml'
 alias  rp='rm  pinyin_simp.dict.yaml'
+
+
+alias  gp='git pull'
