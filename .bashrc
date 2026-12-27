@@ -17,3 +17,5 @@ alias  rp='rm  pinyin_simp.dict.yaml'
 
 
 alias  gp='git pull'
+
+alias  hant='/storage/emulated/0/1/D_Termux_Vimrc_Bashrc/hant.sh'
