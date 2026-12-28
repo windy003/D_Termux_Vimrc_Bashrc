@@ -18,4 +18,4 @@ alias  rp='rm  pinyin_simp.dict.yaml'
 
 alias  gp='git pull'
 
-alias  hant='~/hant.sh'
+alias  yls='yt-dlp  --list-subs '
