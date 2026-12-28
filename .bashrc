@@ -21,3 +21,6 @@ alias  gp='git pull'
 alias  yls='yt-dlp  --list-subs '
 
 export  T='/storage/emulated/0/1/D_Termux_Vimrc_Bashrc'
+
+
+alias  hant='.  ${T}/hant.sh'
