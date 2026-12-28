@@ -24,3 +24,6 @@ export  T='/storage/emulated/0/1/D_Termux_Vimrc_Bashrc'
 
 
 alias  hant='.  ${T}/hant.sh'
+
+
+alias  rs='rm *.srt'
