@@ -33,17 +33,21 @@ alias  rs='rm *.srt'
 
 
 expand_aliases_recursively() {
-    local original_line="$READLINE_LINE"
-    local expanded_line
-    while true; do
-        expanded_line=$(history -p "$original_line")
-        if [ "$expanded_line" = "$original_line" ]; then
-            break
-        fi
-        original_line="$expanded_line"
+    local line="$READLINE_LINE"
+    local word def prefix rest seen=" "
+    while [[ $line =~ ^([[:space:]]*)([^[:space:]\;\&\|\(\)\<\>]+)(.*)$ ]]; do
+        prefix=${BASH_REMATCH[1]}
+        word=${BASH_REMATCH[2]}
+        rest=${BASH_REMATCH[3]}
+        case "$seen" in *" $word "*) break ;; esac
+        def=$(alias "$word" 2>/dev/null) || break
+        def=${def#*=}
+        eval "def=$def"
+        seen+="$word "
+        line="$prefix$def$rest"
     done
-    READLINE_LINE="$original_line"
-    READLINE_POINT=${#original_line}
+    READLINE_LINE="$line"
+    READLINE_POINT=${#line}
 }
 
-bind '"\C-x\C-e": expand_aliases_recursively'
+bind -x '"\C-x\C-e": expand_aliases_recursively'
