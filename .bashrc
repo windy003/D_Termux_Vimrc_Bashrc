@@ -50,4 +50,4 @@ expand_aliases_recursively() {
     READLINE_POINT=${#line}
 }
 
-bind -x '"\C-x\C-e": expand_aliases_recursively'
+bind -x '"\ex": expand_aliases_recursively'
